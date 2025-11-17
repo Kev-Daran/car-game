@@ -1,0 +1,435 @@
+[gd_scene load_steps=30 format=3 uid="uid://ckepfcf5dlbmb"]
+
+[ext_resource type="Script" uid="uid://blvlnpvwoy70w" path="res://scenes/game.gd" id="1_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://doghmovcgeltw" path="res://graphics/map.png" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://dff8vth5jwdqy" path="res://scenes/player.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://6sgs12d4ki8p" path="res://scenes/green_tree.tscn" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://cxutqp0hti8vw" path="res://graphics/objects/bench.png" id="5_37s47"]
+[ext_resource type="FontFile" uid="uid://hqpa84d2dqvp" path="res://fonts/Better VCR 9.0.1.ttf" id="5_iywne"]
+[ext_resource type="Texture2D" uid="uid://beho7qo80tneo" path="res://graphics/objects/bin.png" id="6_bt5mj"]
+[ext_resource type="Texture2D" uid="uid://b8fq8sgkmu4dx" path="res://graphics/objects/green car.png" id="7_e1j6l"]
+[ext_resource type="Texture2D" uid="uid://b778fphjcav0" path="res://graphics/objects/light.png" id="8_pl11u"]
+[ext_resource type="Texture2D" uid="uid://cgvtilagem3np" path="res://graphics/objects/red car.png" id="9_bhx41"]
+[ext_resource type="Texture2D" uid="uid://oqgtp468wc6x" path="res://graphics/objects/sign.png" id="10_qnb83"]
+[ext_resource type="Texture2D" uid="uid://y3ndpd5bhsi3" path="res://graphics/objects/tree2.png" id="11_sww3w"]
+[ext_resource type="Texture2D" uid="uid://c5iy3tuxd0vaw" path="res://graphics/objects/barrier.png" id="12_suyxu"]
+[ext_resource type="Texture2D" uid="uid://cfe22lwgaf1k2" path="res://graphics/objects/traffic.png" id="13_sgl2t"]
+[ext_resource type="Texture2D" uid="uid://d1h0ksxlju0ou" path="res://graphics/objects/house1.png" id="14_qouja"]
+[ext_resource type="Texture2D" uid="uid://dxciltwc3sgll" path="res://graphics/objects/house2.png" id="15_wljb1"]
+[ext_resource type="Texture2D" uid="uid://73gfa8tjrcik" path="res://graphics/objects/house3.png" id="16_v2yb1"]
+[ext_resource type="Texture2D" uid="uid://boj6kq1t4mduj" path="res://graphics/objects/tree potted.png" id="17_js0lu"]
+[ext_resource type="Texture2D" uid="uid://58kopy31xbf8" path="res://graphics/objects/taxi.png" id="18_gxtfn"]
+[ext_resource type="Texture2D" uid="uid://cv8cli0ov53f1" path="res://graphics/objects/box2.png" id="19_twgab"]
+[ext_resource type="Texture2D" uid="uid://cuqeolw7yvunc" path="res://graphics/objects/box3.png" id="20_02fa5"]
+[ext_resource type="Texture2D" uid="uid://y78osdw0bolc" path="res://graphics/objects/box1.png" id="21_nepv3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
+size = Vector2(85, 640)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbhrr"]
+size = Vector2(381, 61)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7025r"]
+radius = 5.0
+height = 16.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m4url"]
+size = Vector2(15, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ool0"]
+size = Vector2(56, 12)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pr1ej"]
+radius = 3.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_05nbr"]
+size = Vector2(30.5, 37)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_lbhrr")
+metadata/_edit_vertical_guides_ = [192.0]
+metadata/_edit_horizontal_guides_ = [-316.0, 320.0]
+
+[node name="BG" type="Sprite2D" parent="."]
+texture = ExtResource("1_uwrxv")
+metadata/_edit_lock_ = true
+
+[node name="Borders" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="Area2D4" type="StaticBody2D" parent="Borders"]
+position = Vector2(8, -363)
+rotation = 1.5708
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Borders/Area2D4"]
+position = Vector2(723, -9.00003)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="Area2D3" type="StaticBody2D" parent="Borders"]
+position = Vector2(234.5, -1)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Borders/Area2D3"]
+position = Vector2(-226.5, -361)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="Area2D2" type="StaticBody2D" parent="Borders"]
+position = Vector2(237, -2)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Borders/Area2D2"]
+position = Vector2(-470.5, 3)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="Area2D" type="StaticBody2D" parent="Borders"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Area2D"]
+position = Vector2(234.5, -1)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="FinishArea" type="Area2D" parent="."]
+position = Vector2(-31, -289)
+collision_layer = 0
+collision_mask = 2
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinishArea"]
+position = Vector2(30.5, 20.5)
+shape = SubResource("RectangleShape2D_lbhrr")
+debug_color = Color(0.61989, 0.530813, 0.17716, 0.42)
+
+[node name="Timer" type="Node" parent="."]
+
+[node name="CarTimer" type="Timer" parent="Timer"]
+wait_time = 0.15
+autostart = true
+
+[node name="GameTimer" type="Timer" parent="Timer"]
+autostart = true
+
+[node name="Objects" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="Objects" instance=ExtResource("2_yqjtg")]
+position = Vector2(-105, 233)
+
+[node name="Trees" type="Node2D" parent="Objects"]
+y_sort_enabled = true
+
+[node name="GreenTree2" parent="Objects/Trees" instance=ExtResource("3_lnu2h")]
+position = Vector2(-34, 214)
+
+[node name="GreenTree3" parent="Objects/Trees" instance=ExtResource("3_lnu2h")]
+position = Vector2(-3, 213)
+
+[node name="GreenTree4" parent="Objects/Trees" instance=ExtResource("3_lnu2h")]
+position = Vector2(27, 212)
+
+[node name="GreenTree5" parent="Objects/Trees" instance=ExtResource("3_lnu2h")]
+position = Vector2(57, 212)
+
+[node name="GreenTree6" parent="Objects/Trees" instance=ExtResource("3_lnu2h")]
+position = Vector2(91, 212)
+
+[node name="GreenTree7" parent="Objects/Trees" instance=ExtResource("3_lnu2h")]
+position = Vector2(126, 212)
+
+[node name="GreenTree8" parent="Objects/Trees" instance=ExtResource("3_lnu2h")]
+position = Vector2(163, 211)
+
+[node name="GreenTree" parent="Objects/Trees" instance=ExtResource("3_lnu2h")]
+position = Vector2(-62, 215)
+
+[node name="Trees2" type="Node2D" parent="Objects"]
+y_sort_enabled = true
+position = Vector2(10, 33)
+
+[node name="GreenTree2" parent="Objects/Trees2" instance=ExtResource("3_lnu2h")]
+position = Vector2(-34, 214)
+
+[node name="GreenTree3" parent="Objects/Trees2" instance=ExtResource("3_lnu2h")]
+position = Vector2(-3, 213)
+
+[node name="GreenTree4" parent="Objects/Trees2" instance=ExtResource("3_lnu2h")]
+position = Vector2(27, 212)
+
+[node name="GreenTree5" parent="Objects/Trees2" instance=ExtResource("3_lnu2h")]
+position = Vector2(57, 212)
+
+[node name="GreenTree6" parent="Objects/Trees2" instance=ExtResource("3_lnu2h")]
+position = Vector2(91, 212)
+
+[node name="GreenTree7" parent="Objects/Trees2" instance=ExtResource("3_lnu2h")]
+position = Vector2(126, 212)
+
+[node name="GreenTree8" parent="Objects/Trees2" instance=ExtResource("3_lnu2h")]
+position = Vector2(163, 211)
+
+[node name="GreenTree" parent="Objects/Trees2" instance=ExtResource("3_lnu2h")]
+position = Vector2(-62, 215)
+
+[node name="Trees3" type="Node2D" parent="Objects"]
+y_sort_enabled = true
+position = Vector2(0, 65)
+
+[node name="GreenTree2" parent="Objects/Trees3" instance=ExtResource("3_lnu2h")]
+position = Vector2(-34, 214)
+
+[node name="GreenTree3" parent="Objects/Trees3" instance=ExtResource("3_lnu2h")]
+position = Vector2(-3, 213)
+
+[node name="GreenTree4" parent="Objects/Trees3" instance=ExtResource("3_lnu2h")]
+position = Vector2(27, 212)
+
+[node name="GreenTree5" parent="Objects/Trees3" instance=ExtResource("3_lnu2h")]
+position = Vector2(57, 212)
+
+[node name="GreenTree6" parent="Objects/Trees3" instance=ExtResource("3_lnu2h")]
+position = Vector2(91, 212)
+
+[node name="GreenTree7" parent="Objects/Trees3" instance=ExtResource("3_lnu2h")]
+position = Vector2(126, 212)
+
+[node name="GreenTree8" parent="Objects/Trees3" instance=ExtResource("3_lnu2h")]
+position = Vector2(163, 211)
+
+[node name="GreenTree" parent="Objects/Trees3" instance=ExtResource("3_lnu2h")]
+position = Vector2(-62, 215)
+
+[node name="Stuff" type="Node2D" parent="Objects"]
+y_sort_enabled = true
+
+[node name="Bench" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-15, 29)
+texture = ExtResource("5_37s47")
+
+[node name="Bin" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-64, 22)
+texture = ExtResource("6_bt5mj")
+
+[node name="GreenCar" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-112, 62)
+texture = ExtResource("7_e1j6l")
+
+[node name="Light" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-34, 14)
+texture = ExtResource("8_pl11u")
+
+[node name="RedCar" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(145, 64)
+texture = ExtResource("9_bhx41")
+
+[node name="Sign" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-157, 183)
+texture = ExtResource("10_qnb83")
+
+[node name="Tree2" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-181, 220)
+texture = ExtResource("11_sww3w")
+
+[node name="Tree3" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-144, 220)
+texture = ExtResource("11_sww3w")
+
+[node name="Tree4" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-179, 262)
+texture = ExtResource("11_sww3w")
+
+[node name="Tree5" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-143, 262)
+texture = ExtResource("11_sww3w")
+
+[node name="Barrier" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-181, 17)
+texture = ExtResource("12_suyxu")
+
+[node name="Barrier2" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-164, 17)
+texture = ExtResource("12_suyxu")
+
+[node name="Barrier3" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-146, 16)
+texture = ExtResource("12_suyxu")
+
+[node name="Traffic" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-29, -86)
+texture = ExtResource("13_sgl2t")
+
+[node name="House1" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-139, -277)
+texture = ExtResource("14_qouja")
+
+[node name="House2" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(149, -293)
+texture = ExtResource("15_wljb1")
+
+[node name="House3" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-60, -323)
+texture = ExtResource("16_v2yb1")
+
+[node name="House4" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(81, -323)
+texture = ExtResource("16_v2yb1")
+
+[node name="TreePotted" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-20, -318)
+texture = ExtResource("17_js0lu")
+
+[node name="TreePotted2" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(4, -318)
+texture = ExtResource("17_js0lu")
+
+[node name="TreePotted3" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(34, -309)
+texture = ExtResource("17_js0lu")
+
+[node name="Taxi" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(176, 62)
+texture = ExtResource("18_gxtfn")
+
+[node name="Bench2" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(177, 28)
+texture = ExtResource("5_37s47")
+
+[node name="Box2" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(65, 32)
+texture = ExtResource("19_twgab")
+
+[node name="Box3" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(74, 41)
+texture = ExtResource("20_02fa5")
+
+[node name="Box4" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(60, 51)
+texture = ExtResource("19_twgab")
+
+[node name="Box1" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(82, 55)
+texture = ExtResource("21_nepv3")
+
+[node name="GreenCar2" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-170, -163)
+texture = ExtResource("7_e1j6l")
+
+[node name="Bin2" type="Sprite2D" parent="Objects/Stuff"]
+position = Vector2(-150, -145)
+texture = ExtResource("6_bt5mj")
+
+[node name="Collisions" type="StaticBody2D" parent="Objects"]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(-144, 217)
+shape = SubResource("CapsuleShape2D_7025r")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(-182, 218)
+shape = SubResource("CapsuleShape2D_7025r")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(-179, 261)
+shape = SubResource("CapsuleShape2D_7025r")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(-144, 261)
+shape = SubResource("CapsuleShape2D_7025r")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(-112, 62)
+shape = SubResource("RectangleShape2D_m4url")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(145, 62)
+shape = SubResource("RectangleShape2D_m4url")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(177, 63)
+shape = SubResource("RectangleShape2D_m4url")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(-172, -163)
+shape = SubResource("RectangleShape2D_m4url")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(-15.5, 28)
+shape = SubResource("RectangleShape2D_m4url")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(176, 30)
+shape = SubResource("RectangleShape2D_m4url")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(-162, 17)
+shape = SubResource("RectangleShape2D_8ool0")
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(-34, 23)
+shape = SubResource("CircleShape2D_pr1ej")
+
+[node name="CollisionShape2D13" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(-64, 23)
+shape = SubResource("CircleShape2D_pr1ej")
+
+[node name="CollisionShape2D14" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(-26, -75)
+shape = SubResource("CircleShape2D_pr1ej")
+
+[node name="CollisionShape2D15" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(-150, -145)
+shape = SubResource("CircleShape2D_pr1ej")
+
+[node name="CollisionShape2D16" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(-157, 195)
+shape = SubResource("CircleShape2D_pr1ej")
+
+[node name="CollisionShape2D17" type="CollisionShape2D" parent="Objects/Collisions"]
+position = Vector2(71.75, 43.5)
+shape = SubResource("RectangleShape2D_05nbr")
+
+[node name="CarStartPositions" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="CarStartPositions"]
+position = Vector2(-205, 160)
+
+[node name="Marker2D2" type="Marker2D" parent="CarStartPositions"]
+position = Vector2(-205, 91)
+
+[node name="Marker2D3" type="Marker2D" parent="CarStartPositions"]
+position = Vector2(205, 113)
+
+[node name="Marker2D4" type="Marker2D" parent="CarStartPositions"]
+position = Vector2(204, 141)
+
+[node name="Marker2D5" type="Marker2D" parent="CarStartPositions"]
+position = Vector2(205, 2)
+
+[node name="Marker2D9" type="Marker2D" parent="CarStartPositions"]
+position = Vector2(-205, -25)
+
+[node name="Marker2D6" type="Marker2D" parent="CarStartPositions"]
+position = Vector2(204, -52)
+
+[node name="Marker2D7" type="Marker2D" parent="CarStartPositions"]
+position = Vector2(203, -101)
+
+[node name="Marker2D8" type="Marker2D" parent="CarStartPositions"]
+position = Vector2(-205, -118)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.5
+offset_top = 20.0
+offset_right = 40.5
+offset_bottom = 23.0
+grow_horizontal = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("5_iywne")
+theme_override_font_sizes/font_size = 20
+text = "Time Elapsed: 0"
+
+[connection signal="body_entered" from="FinishArea" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="Timer/CarTimer" to="." method="_on_car_timer_timeout"]
+[connection signal="timeout" from="Timer/GameTimer" to="." method="_on_game_timer_timeout"]

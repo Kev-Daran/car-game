@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://6sgs12d4ki8p"]
+
+[ext_resource type="Texture2D" uid="uid://d0so81ys3820n" path="res://graphics/objects/tree1.png" id="1_3kn0c"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3kn0c"]
+radius = 7.0
+height = 18.0
+
+[node name="GreenTree" type="StaticBody2D"]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_3kn0c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_3kn0c")
